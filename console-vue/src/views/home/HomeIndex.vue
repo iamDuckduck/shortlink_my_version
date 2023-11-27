@@ -35,11 +35,12 @@
             >
             <el-dropdown>
               <div class="block">
-                <span
-                    class="name-span"
-                    style="text-decoration: none"
-                >{{username}}</span
-                >
+                <el-avatar
+                  :size="30"
+                  class="avatar"
+                  :style="`background:${extractColorByName(firstName)}`"
+                  >{{ firstName }}
+                </el-avatar>
               </div>
               <template #dropdown>
                 <el-dropdown-menu>
@@ -104,19 +105,18 @@ const logout = async () => {
   removeKey()
   localStorage.removeItem('token')
   localStorage.removeItem('username')
-  router.push('/login')
+  router.push('/')
   ElMessage.success('成功退出！')
 }
 // 点击左上方的图片跳转到我的空间
 const toMySpace = () => {
   router.push('/home' + '/space')
 }
-const username = ref('')
+const firstName = ref('')
 onMounted(async () => {
-  const actualUsername = getUsername()
-  const res = await API.user.queryUserInfo(actualUsername)
-  // firstName.value = res?.data?.data?.realName?.split('')[0]
-  username.value = truncateText(actualUsername, 8)
+  const username = getUsername()
+  const res = await API.user.queryUserInfo(username)
+  firstName.value = res?.data?.data?.realName?.split('')[0]
 })
 const extractColorByName = (name) => {
   var temp = []
@@ -125,11 +125,6 @@ const extractColorByName = (name) => {
     temp.push(parseInt(name[index].charCodeAt(0), 10).toString(16))
   }
   return temp.slice(0, 5).join('').slice(0, 4)
-}
-
-// 辅助函数，用于截断文本
-const truncateText = (text, maxLength) => {
-  return text.length > maxLength ? text.slice(0, maxLength) + '...' : text
 }
 </script>
 
@@ -153,13 +148,14 @@ const truncateText = (text, maxLength) => {
 
 .header {
   background-color: #333333;
-  padding: 0 0 0 20px;
+  padding: 0 30px 0 20px;
   height: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
 
   .block {
+    margin-top: 5px;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -191,8 +187,7 @@ const truncateText = (text, maxLength) => {
 }
 
 .link-span {
-  color: #fff;
-  opacity: .6;
+  color: #fff !important;
   margin-right: 30px;
   font-size: 16px;
   font-family: 'Helvetica Neue', Helvetica, STHeiTi, Arial, sans-serif;
@@ -202,21 +197,7 @@ const truncateText = (text, maxLength) => {
 
 .link-span:hover {
   text-decoration: underline !important;
-  opacity: 1;
   color: #fff;
-}
-
-.name-span {
-  color: #fff;
-  opacity: .6;
-  margin-right: 30px;
-  font-size: 12px;
-  font-family: 'Helvetica Neue', Helvetica, STHeiTi, Arial, sans-serif;
-  cursor: pointer;
-  text-decoration: none;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
 }
 
 .avatar {
