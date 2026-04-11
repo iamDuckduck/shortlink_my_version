@@ -16,4 +16,12 @@ public interface UserService extends IService<UserDO> {
      * @return 用户返回实体
      */
     UserRespDTO getUserByUsername(String username);
+
+    /**
+     * check whether a user exists or not
+     *
+     * @param username 用户名
+     * @return True if exists, False if not exists
+     */
+    Boolean hasUsername(String username);
 }

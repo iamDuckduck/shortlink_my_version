@@ -9,6 +9,7 @@ import com.nageoffer.shortlink.admin.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -34,5 +35,13 @@ public class UserController {
     @GetMapping("/api/shortlink/v1/actual/user/{username}")
     public Result<UserRespDTO> getActualUserByUsername(@PathVariable String username) {
         return Results.success(BeanUtil.toBean(userService.getUserByUsername(username), UserRespDTO.class));
+    }
+
+    /**
+     *  check whether user exists
+     */
+    @GetMapping("/api/shortlink/v1/user/has-username")
+    public Result<Boolean> hasUsername(@RequestParam String username) {
+        return Results.success(userService.hasUsername(username));
     }
 }
