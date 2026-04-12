@@ -2,6 +2,7 @@ package com.nageoffer.shortlink.admin.service;
 
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.nageoffer.shortlink.admin.dao.entity.UserDO;
+import com.nageoffer.shortlink.admin.dto.req.UserRegisterReqDTO;
 import com.nageoffer.shortlink.admin.dto.resp.UserRespDTO;
 
 /**
@@ -24,4 +25,10 @@ public interface UserService extends IService<UserDO> {
      * @return True if exists, False if not exists
      */
     Boolean hasUsername(String username);
+
+    /**
+     *
+     * @param requestParam userRegisterParam
+     */
+    void register(UserRegisterReqDTO requestParam);
 }
