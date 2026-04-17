@@ -28,12 +28,12 @@ public interface GroupService extends IService<GroupDO> {
     List<ShortLinkGroupRespDTO> listGroup();
 
 
-//    /**
-//     * 修改短链接分组
-//     *
-//     * @param requestParam 修改链接分组参数
-//     */
-//    void updateGroup(ShortLinkGroupUpdateReqDTO requestParam);
+    /**
+     * 修改短链接分组
+     *
+     * @param requestParam 修改链接分组参数
+     */
+    void updateGroup(ShortLinkGroupUpdateReqDTO requestParam);
 
 
     /**

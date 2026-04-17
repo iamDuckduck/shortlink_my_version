@@ -60,16 +60,16 @@ public class GroupServiceImpl extends ServiceImpl<GroupMapper, GroupDO> implemen
         baseMapper.update(groupDO, updateWrapper);
     }
 
-//    @Override
-//    public void updateGroup(ShortLinkGroupUpdateReqDTO requestParam) {
-//        LambdaUpdateWrapper<GroupDO> updateWrapper = Wrappers.lambdaUpdate(GroupDO.class)
-//                .eq(GroupDO::getUsername, UserContext.getUsername())
-//                .eq(GroupDO::getGid, requestParam.getGid())
-//                .eq(GroupDO::getDelFlag, 0);
-//        GroupDO groupDO = new GroupDO();
-//        groupDO.setName(requestParam.getName());
-//        baseMapper.update(groupDO, updateWrapper);
-//    }
+    @Override
+    public void updateGroup(ShortLinkGroupUpdateReqDTO requestParam) {
+        LambdaUpdateWrapper<GroupDO> updateWrapper = Wrappers.lambdaUpdate(GroupDO.class)
+                .eq(GroupDO::getUsername, UserContext.getUsername())
+                .eq(GroupDO::getGid, requestParam.getGid())
+                .eq(GroupDO::getDelFlag, 0);
+        GroupDO groupDO = new GroupDO();
+        groupDO.setName(requestParam.getName());
+        baseMapper.update(groupDO, updateWrapper);
+    }
 
 
     private boolean hasGid(String gid) {

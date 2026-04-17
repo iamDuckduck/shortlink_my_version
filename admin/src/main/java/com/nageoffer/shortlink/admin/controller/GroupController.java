@@ -33,14 +33,14 @@ public class GroupController {
     }
 
 
-//    /**
-//     * 修改短链接分组名称
-//     */
-//    @PutMapping("/api/short-link/v1/group")
-//    public Result<Void> updateGroup(@RequestBody ShortLinkGroupUpdateReqDTO requestParam) {
-//        groupService.updateGroup(requestParam);
-//        return Results.success();
-//    }
+    /**
+     * 修改短链接分组名称
+     */
+    @PutMapping("/api/short-link/v1/group")
+    public Result<Void> updateGroup(@RequestBody ShortLinkGroupUpdateReqDTO requestParam) {
+        groupService.updateGroup(requestParam);
+        return Results.success();
+    }
 
     /**
      * 删除短链接分组
