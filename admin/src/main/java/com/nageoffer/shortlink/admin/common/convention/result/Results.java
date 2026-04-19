@@ -1,7 +1,7 @@
 package com.nageoffer.shortlink.admin.common.convention.result;
 
 import com.nageoffer.shortlink.admin.convention.errorcode.BaseErrorCode;
-import com.nageoffer.shortlink.admin.convention.exception.AbstractException;
+import com.nageoffer.shortlink.admin.common.convention.exception.AbstractException;
 
 import java.util.Optional;
 

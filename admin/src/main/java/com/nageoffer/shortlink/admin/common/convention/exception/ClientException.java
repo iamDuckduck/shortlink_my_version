@@ -1,4 +1,4 @@
-package com.nageoffer.shortlink.admin.convention.exception;
+package com.nageoffer.shortlink.admin.common.convention.exception;
 
 
 import com.nageoffer.shortlink.admin.convention.errorcode.BaseErrorCode;

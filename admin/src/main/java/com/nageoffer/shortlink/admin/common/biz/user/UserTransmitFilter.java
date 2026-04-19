@@ -3,7 +3,7 @@ package com.nageoffer.shortlink.admin.common.biz.user;
 import cn.hutool.core.util.StrUtil;
 import com.alibaba.fastjson2.JSON;
 import com.google.common.collect.Lists;
-import com.nageoffer.shortlink.admin.convention.exception.ClientException;
+import com.nageoffer.shortlink.admin.common.convention.exception.ClientException;
 import com.nageoffer.shortlink.admin.common.convention.result.Results;
 import jakarta.servlet.Filter;
 import jakarta.servlet.FilterChain;
