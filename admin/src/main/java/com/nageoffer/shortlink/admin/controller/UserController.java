@@ -1,9 +1,8 @@
 package com.nageoffer.shortlink.admin.controller;
 
 import cn.hutool.core.bean.BeanUtil;
-import com.nageoffer.shortlink.admin.common.enums.UserErrorCodeEnum;
-import com.nageoffer.shortlink.admin.convention.result.Result;
-import com.nageoffer.shortlink.admin.convention.result.Results;
+import com.nageoffer.shortlink.admin.common.convention.result.Result;
+import com.nageoffer.shortlink.admin.common.convention.result.Results;
 import com.nageoffer.shortlink.admin.dto.req.UserLoginReqDTO;
 import com.nageoffer.shortlink.admin.dto.req.UserRegisterReqDTO;
 import com.nageoffer.shortlink.admin.dto.req.UserUpdateReqDTO;
