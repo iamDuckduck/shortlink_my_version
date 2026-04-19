@@ -41,7 +41,7 @@ public class UserController {
     /**
      *  check whether user exists
      */
-    @GetMapping("/api/short-link/admin/v1/user/has-username")
+    @GetMapping("/api/short-link/admin/admin/v1/actual/user/has-username")
     public Result<Boolean> hasUsername(@RequestParam String username) {
         return Results.success(userService.hasUsername(username));
     }
