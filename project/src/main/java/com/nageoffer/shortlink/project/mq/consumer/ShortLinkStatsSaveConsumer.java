@@ -232,6 +232,7 @@ public class ShortLinkStatsSaveConsumer implements StreamListener<String, MapRec
             linkStatsTodayMapper.shortLinkTodayState(linkStatsTodayDO);
         } catch (Throwable ex) {
             log.error("短链接访问量统计异常", ex);
+            throw new ServiceException("短链接访问量统计异常");
         } finally {
             rLock.unlock();
         }
