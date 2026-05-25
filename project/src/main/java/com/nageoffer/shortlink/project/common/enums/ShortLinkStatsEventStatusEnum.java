@@ -1,12 +1,8 @@
 package com.nageoffer.shortlink.project.common.enums;
 
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
-
 /**
  * Short-link statistics event status.
  */
-@RequiredArgsConstructor
 public enum ShortLinkStatsEventStatusEnum {
 
     /**
@@ -24,6 +20,13 @@ public enum ShortLinkStatsEventStatusEnum {
      */
     FAILED("FAILED");
 
-    @Getter
     private final String status;
+
+    ShortLinkStatsEventStatusEnum(String status) {
+        this.status = status;
+    }
+
+    public String getStatus() {
+        return status;
+    }
 }
