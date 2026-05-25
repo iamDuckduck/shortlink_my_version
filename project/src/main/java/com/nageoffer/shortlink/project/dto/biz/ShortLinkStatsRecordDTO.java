@@ -33,6 +33,11 @@ import lombok.NoArgsConstructor;
 public class ShortLinkStatsRecordDTO {
 
     /**
+     * Stable statistics event identifier carried across retries.
+     */
+    private String eventId;
+
+    /**
      * 完整短链接
      */
     private String fullShortUrl;
@@ -76,6 +81,11 @@ public class ShortLinkStatsRecordDTO {
      * UIP访问标识
      */
     private Boolean uipFirstFlag;
+
+    /**
+     * RabbitMQ retry count.
+     */
+    private Integer retryCount;
 
     /**
      * 消息队列唯一标识
