@@ -6,17 +6,12 @@ package com.nageoffer.shortlink.project.common.enums;
 public enum ShortLinkStatsEventStatusEnum {
 
     /**
-     * Event processing is in progress.
-     */
-    PROCESSING("PROCESSING"),
-
-    /**
-     * Event processing completed.
+     * Statistics writes and the event marker committed successfully.
      */
     COMPLETED("COMPLETED"),
 
     /**
-     * Event processing failed.
+     * The event exceeded retry handling and requires inspection.
      */
     FAILED("FAILED");
 

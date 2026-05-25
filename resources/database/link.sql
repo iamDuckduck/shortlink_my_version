@@ -680,7 +680,7 @@ CREATE TABLE `t_stats_event`
     `event_id`       varchar(64)  NOT NULL COMMENT 'Stable statistics event identifier',
     `full_short_url` varchar(128) NOT NULL COMMENT 'Full short URL',
     `gid`            varchar(32)  DEFAULT NULL COMMENT 'Group identifier',
-    `status`         varchar(16)  NOT NULL COMMENT 'Event status: PROCESSING, COMPLETED, or FAILED',
+    `status`         varchar(16)  NOT NULL COMMENT 'Terminal event status: COMPLETED or FAILED',
     `retry_count`    int(11) NOT NULL DEFAULT 0 COMMENT 'Retry count',
     `error_message`  varchar(512) DEFAULT NULL COMMENT 'Failure reason',
     `create_time`    datetime    DEFAULT NULL COMMENT 'Created time',

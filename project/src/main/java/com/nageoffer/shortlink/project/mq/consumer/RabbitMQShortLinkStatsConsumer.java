@@ -2,7 +2,6 @@ package com.nageoffer.shortlink.project.mq.consumer;
 
 import cn.hutool.core.util.StrUtil;
 import com.alibaba.fastjson2.JSON;
-import com.nageoffer.shortlink.project.common.enums.ShortLinkStatsSaveResultEnum;
 import com.nageoffer.shortlink.project.dto.biz.ShortLinkStatsRecordDTO;
 import com.nageoffer.shortlink.project.mq.producer.RabbitMQShortLinkStatsProducer;
 import com.rabbitmq.client.Channel;
@@ -73,8 +72,7 @@ public class RabbitMQShortLinkStatsConsumer {
             if (!locked) {
                 shouldRetry = true;
             } else {
-                ShortLinkStatsSaveResultEnum result = shortLinkStatsProcessor.process(statsRecord);
-                shouldRetry = result == ShortLinkStatsSaveResultEnum.PROCESSING;
+                shortLinkStatsProcessor.process(statsRecord);
             }
         } catch (Throwable ex) {
             shouldRetry = true;
