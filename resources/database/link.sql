@@ -674,6 +674,22 @@ CREATE TABLE `t_link_access_stats`
     UNIQUE KEY `idx_unique_access_stats` (`full_short_url`,`gid`,`date`,`hour`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;;
 
+CREATE TABLE `t_stats_event`
+(
+    `id`             bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'ID',
+    `event_id`       varchar(64)  NOT NULL COMMENT 'Stable statistics event identifier',
+    `full_short_url` varchar(128) NOT NULL COMMENT 'Full short URL',
+    `gid`            varchar(32)  DEFAULT NULL COMMENT 'Group identifier',
+    `status`         varchar(16)  NOT NULL COMMENT 'Event status: PROCESSING, COMPLETED, or FAILED',
+    `retry_count`    int(11) NOT NULL DEFAULT 0 COMMENT 'Retry count',
+    `error_message`  varchar(512) DEFAULT NULL COMMENT 'Failure reason',
+    `create_time`    datetime    DEFAULT NULL COMMENT 'Created time',
+    `update_time`    datetime    DEFAULT NULL COMMENT 'Updated time',
+    `del_flag`       tinyint(1) DEFAULT NULL COMMENT 'Delete flag: 0 active, 1 deleted',
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `idx_unique_event_id` (`event_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;;
+
 CREATE TABLE `t_link_browser_stats`
 (
     `id`             bigint(20) NOT NULL AUTO_INCREMENT COMMENT 'ID',
