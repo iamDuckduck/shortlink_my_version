@@ -43,6 +43,11 @@ public class ShortLinkStatsRecordDTO {
     private String fullShortUrl;
 
     /**
+     * Group identifier when already resolved by the redirect flow.
+     */
+    private String gid;
+
+    /**
      * 访问用户IP
      */
     private String remoteAddr;

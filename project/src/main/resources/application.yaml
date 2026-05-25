@@ -42,6 +42,7 @@ short-link:
   domain:
     default: nurl.ink:8001
   stats:
+    mq-mode: redis-stream
     rabbitmq:
       retry-delay: 5000
     locale:
