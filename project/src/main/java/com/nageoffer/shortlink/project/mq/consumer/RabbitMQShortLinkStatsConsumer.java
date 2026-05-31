@@ -9,6 +9,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.core.Message;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
@@ -24,6 +25,9 @@ import static com.nageoffer.shortlink.project.common.constant.RabbitMQConstant.S
 @Component
 @RequiredArgsConstructor
 public class RabbitMQShortLinkStatsConsumer {
+
+    @Value("${short-link.stats.rabbitmq.max-retry-count:3}")
+    private Integer maxRetryCount;
 
     private final RabbitMQShortLinkStatsProcessor shortLinkStatsProcessor;
     private final RabbitMQShortLinkStatsProducer shortLinkStatsProducer;
@@ -45,6 +49,12 @@ public class RabbitMQShortLinkStatsConsumer {
         try {
             shortLinkStatsProcessor.process(statsRecord);
         } catch (Throwable ex) {
+            if (isRetryExhausted(statsRecord)) {
+                log.error("RabbitMQ 统计消息达到最大重试次数，投递到死信队列，eventId：{}", statsRecord.getEventId(), ex);
+                channel.basicReject(deliveryTag, false);
+                return;
+            }
+
             log.error("RabbitMQ 记录短链接统计异常，稍后重试，eventId：{}", statsRecord.getEventId(), ex);
             publishRetryThenAck(statsRecord, channel, deliveryTag);
             return;
@@ -73,6 +83,10 @@ public class RabbitMQShortLinkStatsConsumer {
             return null;
         }
         return statsRecord;
+    }
+
+    private boolean isRetryExhausted(ShortLinkStatsRecordDTO statsRecord) {
+        return Optional.ofNullable(statsRecord.getRetryCount()).orElse(0) >= maxRetryCount;
     }
 
     private void publishRetryThenAck(ShortLinkStatsRecordDTO statsRecord, Channel channel, long deliveryTag) throws IOException {

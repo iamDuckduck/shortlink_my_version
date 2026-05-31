@@ -49,6 +49,7 @@ short-link:
     mq-mode: redis-stream
     rabbitmq:
       retry-delay: 5000
+      max-retry-count: 3
     locale:
       amap-key: 824c511f0997586ea016f979fdb23087
   goto-domain:

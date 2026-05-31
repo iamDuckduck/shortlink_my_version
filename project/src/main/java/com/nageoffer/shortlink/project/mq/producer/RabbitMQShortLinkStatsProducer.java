@@ -14,8 +14,6 @@ import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 
-import static com.nageoffer.shortlink.project.common.constant.RabbitMQConstant.SHORT_LINK_STATS_DLQ_ROUTING_KEY;
-import static com.nageoffer.shortlink.project.common.constant.RabbitMQConstant.SHORT_LINK_STATS_DLX;
 import static com.nageoffer.shortlink.project.common.constant.RabbitMQConstant.SHORT_LINK_STATS_EXCHANGE;
 import static com.nageoffer.shortlink.project.common.constant.RabbitMQConstant.SHORT_LINK_STATS_RETRY_EXCHANGE;
 import static com.nageoffer.shortlink.project.common.constant.RabbitMQConstant.SHORT_LINK_STATS_RETRY_ROUTING_KEY;
@@ -48,13 +46,6 @@ public class RabbitMQShortLinkStatsProducer {
         sendAndWaitConfirm(SHORT_LINK_STATS_RETRY_EXCHANGE, SHORT_LINK_STATS_RETRY_ROUTING_KEY, statsRecord);
     }
 
-    /**
-     * Publishes a terminally failed event to the dead-letter queue and waits for broker confirmation.
-     */
-    public void sendDlqAndWaitConfirm(ShortLinkStatsRecordDTO statsRecord) {
-        sendAndWaitConfirm(SHORT_LINK_STATS_DLX, SHORT_LINK_STATS_DLQ_ROUTING_KEY, statsRecord);
-    }
-
     private void sendAndWaitConfirm(String exchange, String routingKey, ShortLinkStatsRecordDTO statsRecord) {
         CorrelationData correlationData = new CorrelationData(statsRecord.getEventId());
         rabbitTemplate.convertAndSend(exchange, routingKey, JSON.toJSONString(statsRecord), buildMessagePostProcessor(statsRecord), correlationData);
@@ -66,7 +57,7 @@ public class RabbitMQShortLinkStatsProducer {
 
             ReturnedMessage returned = correlationData.getReturned();
             if (returned != null) {
-                throw new ServiceException("消息发送失败，未收到 broker 确认");
+                throw new ServiceException("RabbitMQ 统计消息无法路由到队列");
             }
 
         } catch (Exception ex) {
