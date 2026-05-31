@@ -15,12 +15,16 @@ spring:
     username: guest
     password: guest
     virtual-host: /
+    # The message safely reached the Exchange.
     publisher-confirm-type: correlated
+    # The message safely moved from Exchange to a Queue.
     publisher-returns: true
     listener:
       simple:
         acknowledge-mode: manual
         prefetch: 20
+    template:
+      mandatory: true
   mvc:
     view:
       prefix: /templates/

@@ -5,6 +5,7 @@ import com.nageoffer.shortlink.project.common.convention.exception.ServiceExcept
 import com.nageoffer.shortlink.project.dto.biz.ShortLinkStatsRecordDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.amqp.core.MessageDeliveryMode;
+import org.springframework.amqp.core.ReturnedMessage;
 import org.springframework.amqp.rabbit.connection.CorrelationData;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.stereotype.Component;
@@ -37,7 +38,7 @@ public class RabbitMQShortLinkStatsProducer {
      * Publishes a new event for immediate processing.
      */
     public void send(ShortLinkStatsRecordDTO statsRecord) {
-        send(SHORT_LINK_STATS_EXCHANGE, SHORT_LINK_STATS_ROUTING_KEY, statsRecord);
+        rabbitTemplate.convertAndSend(SHORT_LINK_STATS_EXCHANGE, SHORT_LINK_STATS_ROUTING_KEY, JSON.toJSONString(statsRecord), buildMessagePostProcessor(statsRecord));
     }
 
     /**
@@ -54,10 +55,6 @@ public class RabbitMQShortLinkStatsProducer {
         sendAndWaitConfirm(SHORT_LINK_STATS_DLX, SHORT_LINK_STATS_DLQ_ROUTING_KEY, statsRecord);
     }
 
-    private void send(String exchange, String routingKey, ShortLinkStatsRecordDTO statsRecord) {
-        rabbitTemplate.convertAndSend(exchange, routingKey, JSON.toJSONString(statsRecord), buildMessagePostProcessor(statsRecord));
-    }
-
     private void sendAndWaitConfirm(String exchange, String routingKey, ShortLinkStatsRecordDTO statsRecord) {
         CorrelationData correlationData = new CorrelationData(statsRecord.getEventId());
         rabbitTemplate.convertAndSend(exchange, routingKey, JSON.toJSONString(statsRecord), buildMessagePostProcessor(statsRecord), correlationData);
@@ -66,6 +63,12 @@ public class RabbitMQShortLinkStatsProducer {
             if (!confirm.isAck()) {
                 throw new ServiceException("RabbitMQ 统计消息发送失败：" + confirm.getReason());
             }
+
+            ReturnedMessage returned = correlationData.getReturned();
+            if (returned != null) {
+                throw new ServiceException("消息发送失败，未收到 broker 确认");
+            }
+
         } catch (Exception ex) {
             throw new ServiceException("RabbitMQ 统计消息发送确认超时或失败");
         }
