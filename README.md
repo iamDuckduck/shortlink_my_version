@@ -1,3 +1,33 @@
+## Fork Note: RabbitMQ Statistics Refactor
+
+This repository is based on [nageoffer/shortlink](https://github.com/nageoffer/shortlink). Credit for the original short-link system, product idea, and course project belongs to the original author/team. This fork is my learning and engineering refactor branch, focused on replacing the asynchronous statistics pipeline from Redis Stream / Redisson delayed queue to RabbitMQ.
+
+The original implementation uses Redis Stream for asynchronous statistics consumption and Redisson delayed queue for lock-conflict retry. In this branch, I introduced RabbitMQ to make message delivery, retry, dead-letter handling, and idempotency easier to reason about.
+
+Key changes in this branch:
+
+- Added a durable `t_stats_event` table with unique `eventId` for idempotent consumption.
+- Added `eventId` and `retryCount` to the statistics message DTO so the same business event keeps its identity across retries.
+- Added RabbitMQ topology: main exchange, main queue, retry exchange, retry queue, dead-letter exchange, and DLQ.
+- Changed redirect flow so user redirection does not wait for statistics persistence.
+- Added a manual-ack RabbitMQ consumer: ack after successful DB writes, ack after confirmed retry publish, nack/requeue when retry publishing fails, and reject invalid/exhausted messages into DLQ.
+- Added delayed retry through RabbitMQ retry queue TTL.
+- Added max retry handling and terminal `FAILED` persistence for exhausted events.
+
+Current status:
+
+- Redis Stream code is still present for comparison and rollback.
+- The RabbitMQ flow is implemented on this branch.
+- The next validation step is switching `short-link.stats.mq-mode` to `rabbitmq`, running the app locally, and validating redirect, retry, DLQ, and failed-event persistence behavior end to end.
+
+---
+
+## Original Repository README
+
+The content below is kept from the upstream project for attribution and context.
+
+## 简介
+
 [![build status](https://github.com/opengoofy/hippo4j/actions/workflows/ci.yml/badge.svg?event=push)](https://github.com/opengoofy/hippo4j)
 [![codecov](https://codecov.io/gh/opengoofy/hippo4j/branch/develop/graph/badge.svg?token=WBUVJN107I)](https://codecov.io/gh/opengoofy/hippo4j)
 ![maven](https://img.shields.io/maven-central/v/com.alibaba.otter/canal.svg)
@@ -6,8 +36,6 @@
 [![percentage of issues still open](http://isitmaintained.com/badge/open/opengoofy/hippo4j.svg)](http://isitmaintained.com/project/opengoofy/hippo4j "percentage of issues still open")
 
 ![GitHub last commit (branch)](https://img.shields.io/github/last-commit/opengoofy/hippo4j/develop?color=orange)
-
-## 简介
 
 ![](https://images-machen.oss-cn-beijing.aliyuncs.com/image-20231115082223687.png)
 
